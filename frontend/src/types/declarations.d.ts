@@ -1,0 +1,10 @@
+declare module 'lucide-react';
+declare module 'hls.js';
+declare module 'react-hook-form';
+declare module 'zustand';
+declare module 'class-variance-authority';
+declare module 'framer-motion';
+declare module 'js-cookie';
+declare module 'sonner';
+declare module '@radix-ui/react-slider';
+declare module '@tanstack/react-query';

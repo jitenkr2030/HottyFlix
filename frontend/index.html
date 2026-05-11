@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HottyFlix - Premium Regional Entertainment</title>
+  <meta name="description" content="Stream bold regional entertainment, short dramas, and exclusive creator content. Watch anywhere, anytime.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables */
+    :root {
+      --primary-50: #fdf4ff;
+      --primary-100: #fae8ff;
+      --primary-200: #f5d0fe;
+      --primary-300: #f0abfc;
+      --primary-400: #e879f9;
+      --primary-500: #d946ef;
+      --primary-600: #c026d3;
+      --primary-700: #a21caf;
+      --hotty-black: #0a0a0a;
+      --hotty-dark: #141414;
+      --hotty-card: #1f1f1f;
+      --hotty-border: #2a2a2a;
+      --hotty-muted: #8a8a8a;
+      --hotty-light: #f5f5f5;
+      --hotty-accent: #ff2d55;
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--hotty-black);
+      color: var(--hotty-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Utility Classes */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--primary-400), var(--primary-500), var(--primary-600));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      border-radius: 0.75rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: scale(1.02);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-500);
+      color: white;
+      box-shadow: 0 4px 14px rgba(217, 70, 239, 0.3);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-600);
+    }
+
+    .btn-secondary {
+      background-color: var(--hotty-card);
+      color: var(--hotty-light);
+      border: 1px solid var(--hotty-border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--hotty-border);
+    }
+
+    .btn-hotty {
+      background-color: var(--hotty-accent);
+      color: white;
+      box-shadow: 0 4px 14px rgba(255, 45, 85, 0.3);
+    }
+
+    .btn-hotty:hover {
+      background-color: #e62e4a;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--hotty-light);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--hotty-card);
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(20, 20, 20, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hotty-border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary-500), var(--hotty-accent));
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: white;
+    }
+
+    .nav {
+      display: none;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .nav {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      color: var(--hotty-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary-400);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .search-input {
+      display: none;
+      width: 200px;
+      background: var(--hotty-card);
+      border: 1px solid var(--hotty-border);
+      border-radius: 9999px;
+      padding: 0.5rem 1rem 0.5rem 2.5rem;
+      color: var(--hotty-light);
+      font-size: 0.875rem;
+    }
+
+    @media (min-width: 640px) {
+      .search-input {
+        display: block;
+      }
+    }
+
+    .search-wrapper {
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--hotty-muted);
+    }
+
+    .icon-btn {
+      padding: 0.5rem;
+      color: var(--hotty-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      border-radius: 0.5rem;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .icon-btn:hover {
+      color: white;
+      background: var(--hotty-card);
+    }
+
+    .notification-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 8px;
+      height: 8px;
+      background: var(--hotty-accent);
+      border-radius: 50%;
+    }
+
+    .profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      border-radius: 9999px;
+      transition: background 0.2s;
+    }
+
+    .profile-btn:hover {
+      background: var(--hotty-card);
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--primary-500), var(--hotty-accent));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 500px;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 4rem;
+      margin-top: 64px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--hotty-black) 0%, var(--hotty-black) 50%, transparent 100%),
+                  linear-gradient(to top, var(--hotty-black) 0%, transparent 50%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 640px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: var(--hotty-accent);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 3.5rem;
+      }
+    }
+
+    .hero-description {
+      color: var(--hotty-light);
+      font-size: 1.125rem;
+      margin-bottom: 1.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Content Section */
+    .section {
+      padding: 2rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .see-all-link {
+      color: var(--primary-400);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .see-all-link:hover {
+      color: var(--primary-300);
+    }
+
+    /* Content Row */
+    .content-row {
+      position: relative;
+    }
+
+    .content-row-inner {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .content-row-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .content-card {
+      flex-shrink: 0;
+      width: 160px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    @media (min-width: 768px) {
+      .content-card {
+        width: 200px;
+      }
+    }
+
+    .content-card:hover {
+      transform: scale(1.05);
+    }
+
+    .card-thumbnail {
+      aspect-ratio: 2/3;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+      position: relative;
+      background: var(--hotty-card);
+    }
+
+    .card-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      padding: 0.25rem 0.5rem;
+      background: var(--hotty-accent);
+      color: white;
+      font-size: 0.625rem;
+      font-weight: 700;
+      border-radius: 0.25rem;
+    }
+
+    .card-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .card-progress-bar {
+      height: 100%;
+      background: var(--primary-500);
+    }
+
+    .card-meta {
+      position: absolute;
+      bottom: 0.5rem;
+      right: 0.5rem;
+      padding: 0.25rem 0.5rem;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      font-size: 0.625rem;
+      font-weight: 500;
+      border-radius: 0.25rem;
+    }
+
+    .card-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--hotty-light);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 0.25rem;
+      transition: color 0.2s;
+    }
+
+    .content-card:hover .card-title {
+      color: var(--primary-400);
+    }
+
+    .card-info {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--hotty-muted);
+    }
+
+    .card-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .card-rating svg {
+      width: 12px;
+      height: 12px;
+      color: #fbbf24;
+      fill: currentColor;
+    }
+
+    /* Features Section */
+    .features {
+      background: var(--hotty-dark);
+      padding: 4rem 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      padding: 1.5rem;
+      background: var(--hotty-card);
+      border: 1px solid var(--hotty-border);
+      border-radius: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(217, 70, 239, 0.5);
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(217, 70, 239, 0.2);
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: var(--primary-400);
+    }
+
+    .feature-icon svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .feature-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-description {
+      color: var(--hotty-muted);
+      font-size: 0.875rem;
+    }
+
+    /* Pricing Section */
+    .pricing {
+      padding: 4rem 0;
+    }
+
+    .pricing-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .pricing-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .pricing-subtitle {
+      color: var(--hotty-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .plan-card {
+      padding: 1.5rem;
+      background: var(--hotty-card);
+      border: 1px solid var(--hotty-border);
+      border-radius: 1rem;
+      position: relative;
+    }
+
+    .plan-card.popular {
+      border-color: var(--primary-500);
+      background: linear-gradient(to bottom, rgba(217, 70, 239, 0.1), var(--hotty-card));
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.25rem 1rem;
+      background: var(--primary-500);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 9999px;
+    }
+
+    .plan-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .plan-price-amount {
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+
+    .plan-price-period {
+      color: var(--hotty-muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--hotty-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-features svg {
+      width: 20px;
+      height: 20px;
+      color: var(--primary-400);
+    }
+
+    /* Categories */
+    .categories {
+      padding: 4rem 0;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .category-card {
+      position: relative;
+      height: 300px;
+      border-radius: 1rem;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .category-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.3s;
+    }
+
+    .category-card:hover .category-bg {
+      transform: scale(1.05);
+    }
+
+    .category-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+    }
+
+    .category-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      z-index: 10;
+    }
+
+    .category-count {
+      color: var(--primary-400);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .category-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    /* Demo Banner */
+    .demo-banner {
+      background: linear-gradient(to right, rgba(217, 70, 239, 0.1), rgba(255, 45, 85, 0.1));
+      border: 1px solid rgba(217, 70, 239, 0.3);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .demo-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .demo-description {
+      color: var(--hotty-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--hotty-dark);
+      border-top: 1px solid var(--hotty-border);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand {
+      max-width: 300px;
+    }
+
+    .footer-brand .logo {
+      margin-bottom: 1rem;
+    }
+
+    .footer-description {
+      color: var(--hotty-muted);
+      font-size: 0.875rem;
+    }
+
+    .footer-title {
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links a {
+      color: var(--hotty-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-400);
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid var(--hotty-border);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-copyright {
+      color: var(--hotty-muted);
+      font-size: 0.875rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-social a {
+      color: var(--hotty-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-social a:hover {
+      color: var(--primary-400);
+    }
+
+    /* Login Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--hotty-card);
+      border: 1px solid var(--hotty-border);
+      border-radius: 1.5rem;
+      width: 100%;
+      max-width: 450px;
+      padding: 2rem;
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-subtitle {
+      color: var(--hotty-muted);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--hotty-dark);
+      border: 1px solid var(--hotty-border);
+      border-radius: 0.75rem;
+      color: var(--hotty-light);
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary-500);
+    }
+
+    .form-input::placeholder {
+      color: var(--hotty-muted);
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--hotty-muted);
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: var(--primary-400);
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--hotty-border);
+    }
+
+    .divider-text {
+      color: var(--hotty-muted);
+      font-size: 0.875rem;
+    }
+
+    .social-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      background: var(--hotty-dark);
+      border: 1px solid var(--hotty-border);
+      border-radius: 0.75rem;
+      color: var(--hotty-light);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .social-btn:hover {
+      background: var(--hotty-border);
+    }
+
+    .social-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .modal-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: var(--hotty-muted);
+      font-size: 0.875rem;
+    }
+
+    .modal-footer a {
+      color: var(--primary-400);
+      text-decoration: none;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.5rem;
+      background: transparent;
+      border: none;
+      color: var(--hotty-muted);
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+
+    /* Mobile Navigation */
+    .mobile-nav {
+      display: flex;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(20, 20, 20, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--hotty-border);
+      padding: 0.5rem 0;
+      z-index: 100;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-nav {
+        display: none;
+      }
+    }
+
+    .mobile-nav-inner {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.5rem;
+      color: var(--hotty-muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      transition: color 0.2s;
+    }
+
+    .mobile-nav-link.active, .mobile-nav-link:hover {
+      color: var(--primary-400);
+    }
+
+    .mobile-nav-link svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Loading Skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, var(--hotty-card) 25%, var(--hotty-border) 50%, var(--hotty-card) 75%);
+      background-size: 200% 100%;
+      animation: skeleton-loading 1.5s infinite;
+    }
+
+    @keyframes skeleton-loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fadeIn {
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--hotty-dark);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--hotty-border);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--hotty-muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#" class="logo">
+          <div class="logo-icon">H</div>
+          <span class="logo-text">HottyFlix</span>
+        </a>
+        
+        <nav class="nav">
+          <a href="#" class="nav-link active">Home</a>
+          <a href="#" class="nav-link">TV Shows</a>
+          <a href="#" class="nav-link">Movies</a>
+          <a href="#" class="nav-link">Drama</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="search-wrapper">
+            <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input type="text" class="search-input" placeholder="Search...">
+          </div>
+          
+          <button class="icon-btn" title="Notifications">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <span class="notification-dot"></span>
+          </button>
+          
+          <button class="profile-btn" id="profileBtn">
+            <div class="avatar">D</div>
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1920&h=1080&fit=crop');"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-badge">PREMIUM</span>
+          <h1 class="hero-title">Passionate Hearts</h1>
+          <p class="hero-description">A dramatic love story that will capture your heart. Watch the journey of two souls intertwined by fate. A story of love, sacrifice, and redemption.</p>
+          <div class="hero-actions">
+            <button class="btn btn-hotty">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              Play
+            </button>
+            <button class="btn btn-secondary">
+              <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              More Info
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Rows -->
+    <section class="section">
+      <div class="container">
+        <!-- Continue Watching -->
+        <div class="content-row">
+          <div class="section-header">
+            <h2 class="section-title">Continue Watching</h2>
+            <a href="#" class="see-all-link">See All</a>
+          </div>
+          <div class="content-row-inner" id="continueWatching"></div>
+        </div>
+
+        <!-- Trending -->
+        <div class="content-row" style="margin-top: 2rem;">
+          <div class="section-header">
+            <h2 class="section-title">Trending Now</h2>
+            <a href="#" class="see-all-link">See All</a>
+          </div>
+          <div class="content-row-inner" id="trending"></div>
+        </div>
+
+        <!-- New Releases -->
+        <div class="content-row" style="margin-top: 2rem;">
+          <div class="section-header">
+            <h2 class="section-title">New Releases</h2>
+            <a href="#" class="see-all-link">See All</a>
+          </div>
+          <div class="content-row-inner" id="newReleases"></div>
+        </div>
+
+        <!-- Demo Banner -->
+        <div class="demo-banner" style="margin-top: 2rem;">
+          <h3 class="demo-title">Demo Mode Active</h3>
+          <p class="demo-description">You are viewing the platform with demo data. Connect to the backend API for full functionality.</p>
+          <button class="btn btn-primary">Upgrade to Premium</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <h2 class="pricing-title" style="text-align: center; margin-bottom: 3rem;">
+          Why Choose <span class="text-gradient">HottyFlix</span>?
+        </h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.554z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">HD Streaming</h3>
+            <p class="feature-description">Crystal clear video quality with adaptive bitrate streaming for smooth playback on any device.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Multi-Profile</h3>
+            <p class="feature-description">Create up to 5 profiles per account with personalized recommendations for each family member.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Secure & Private</h3>
+            <p class="feature-description">Your data is protected with enterprise-grade security, encryption, and strict privacy controls.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Instant Access</h3>
+            <p class="feature-description">Start watching immediately after signup. No waiting, no delays. Unlimited entertainment awaits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+      <div class="container">
+        <div class="pricing-header">
+          <h2 class="pricing-title">
+            Simple, Transparent <span class="text-gradient">Pricing</span>
+          </h2>
+          <p class="pricing-subtitle">
+            Choose the plan that works best for you. All plans include unlimited streaming, multiple profiles, and offline downloads.
+          </p>
+        </div>
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <h3 class="plan-name">Weekly</h3>
+            <div class="plan-price">
+              <span class="plan-price-amount">₹29</span>
+              <span class="plan-price-period">/week</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                HD Streaming
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                1 Profile
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Watch on Mobile
+              </li>
+            </ul>
+            <button class="btn btn-secondary" style="width: 100%;">Choose Weekly</button>
+          </div>
+          <div class="plan-card popular">
+            <span class="plan-badge">POPULAR</span>
+            <h3 class="plan-name">Monthly</h3>
+            <div class="plan-price">
+              <span class="plan-price-amount">₹99</span>
+              <span class="plan-price-period">/month</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                HD Streaming
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                2 Profiles
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Watch on All Devices
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Download 30/month
+              </li>
+            </ul>
+            <button class="btn btn-primary" style="width: 100%;">Choose Monthly</button>
+          </div>
+          <div class="plan-card">
+            <h3 class="plan-name">Quarterly</h3>
+            <div class="plan-price">
+              <span class="plan-price-amount">₹249</span>
+              <span class="plan-price-period">/quarter</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Full HD Streaming
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                3 Profiles
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Download 100/month
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Early Access
+              </li>
+            </ul>
+            <button class="btn btn-secondary" style="width: 100%;">Choose Quarterly</button>
+          </div>
+          <div class="plan-card">
+            <span class="plan-badge">BEST VALUE</span>
+            <h3 class="plan-name">Annual</h3>
+            <div class="plan-price">
+              <span class="plan-price-amount">₹799</span>
+              <span class="plan-price-period">/year</span>
+            </div>
+            <ul class="plan-features">
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                4K Streaming
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                5 Profiles
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Unlimited Downloads
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Exclusive Content
+              </li>
+              <li>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Priority Support
+              </li>
+            </ul>
+            <button class="btn btn-primary" style="width: 100%;">Choose Annual</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" style="background: var(--hotty-dark);">
+      <div class="container">
+        <h2 class="pricing-title" style="text-align: center; margin-bottom: 2rem;">
+          Explore Our <span class="text-gradient">Content</span>
+        </h2>
+        <div class="categories-grid">
+          <div class="category-card">
+            <div class="category-bg" style="background-image: url('https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&h=400&fit=crop'); background-color: #667eea;"></div>
+            <div class="category-content">
+              <span class="category-count">500+ Titles</span>
+              <h3 class="category-title">Regional Dramas</h3>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-bg" style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&h=400&fit=crop'); background-color: #764ba2;"></div>
+            <div class="category-content">
+              <span class="category-count">200+ Films</span>
+              <h3 class="category-title">Short Films</h3>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-bg" style="background-image: url('https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=600&h=400&fit=crop'); background-color: #f093fb;"></div>
+            <div class="category-content">
+              <span class="category-count">100+ Shows</span>
+              <h3 class="category-title">Creator Exclusives</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="text-align: center;">
+      <div class="container">
+        <h2 class="pricing-title" style="margin-bottom: 1rem;">
+          Ready to Start Watching?
+        </h2>
+        <p style="color: var(--hotty-muted); font-size: 1.25rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+          Join thousands of viewers enjoying premium regional content. Your first month is on us.
+        </p>
+        <button class="btn btn-hotty" style="padding: 1rem 2rem; font-size: 1.125rem;">
+          Get Started Free
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-icon">H</div>
+            <span class="logo-text">HottyFlix</span>
+          </a>
+          <p class="footer-description">Premium regional entertainment streaming platform for bold and diverse content.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Browse</h4>
+          <ul class="footer-links">
+            <li><a href="#">Movies</a></li>
+            <li><a href="#">Series</a></li>
+            <li><a href="#">Dramas</a></li>
+            <li><a href="#">Romance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Device Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">Copyright</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2024 HottyFlix. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Twitter">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <button class="close-modal" onclick="closeLoginModal()">×</button>
+      <div class="modal-header">
+        <h2 class="modal-title">Welcome Back</h2>
+        <p class="modal-subtitle">Sign in to continue watching</p>
+      </div>
+      
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="Enter your email" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" placeholder="Enter your password" required>
+        </div>
+        
+        <div class="form-row">
+          <label class="checkbox-label">
+            <input type="checkbox">
+            Remember me
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Sign In
+        </button>
+      </form>
+      
+      <div class="divider">
+        <span class="divider-text">or continue with</span>
+      </div>
+      
+      <div class="social-buttons">
+        <button class="social-btn">
+          <svg viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          Google
+        </button>
+        <button class="social-btn">
+          <svg fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          GitHub
+        </button>
+      </div>
+      
+      <p class="modal-footer">
+        Don't have an account? <a href="#">Sign up free</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <nav class="mobile-nav">
+    <div class="mobile-nav-inner">
+      <a href="#" class="mobile-nav-link active">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        Home
+      </a>
+      <a href="#" class="mobile-nav-link">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        Explore
+      </a>
+      <a href="#" class="mobile-nav-link">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        Downloads
+      </a>
+      <a href="#" class="mobile-nav-link">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        Search
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    // Demo Data
+    const demoData = {
+      continueWatching: [
+        { id: '1', title: 'Hearts on Fire', type: 'series', thumbnail: 'https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=400&h=600&fit=crop', rating: 4.2, isPremium: true, progress: 45 },
+        { id: '2', title: 'The Last Promise', type: 'movie', thumbnail: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop', rating: 4.5, isPremium: true, progress: 72 },
+        { id: '3', title: 'Dream Chasers', type: 'series', thumbnail: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&h=600&fit=crop', rating: 4.0, isPremium: false, progress: 30 },
+      ],
+      trending: [
+        { id: '4', title: 'Shadows in the Night', type: 'movie', thumbnail: 'https://images.unsplash.com/photo-1509347528160-9a9e31342ab8?w=400&h=600&fit=crop', rating: 4.7, isPremium: true, duration: '2h 30m' },
+        { id: '5', title: 'The Dark Truth', type: 'series', thumbnail: 'https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=400&h=600&fit=crop', rating: 4.6, isPremium: true, episodes: '16 Episodes' },
+        { id: '6', title: 'Whispers of Love', type: 'movie', thumbnail: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&h=600&fit=crop', rating: 4.3, isPremium: true, duration: '2h 20m' },
+        { id: '7', title: 'Summer Dreams', type: 'movie', thumbnail: 'https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=400&h=600&fit=crop', rating: 4.1, isPremium: false, duration: '1h 50m' },
+        { id: '8', title: 'City Lights', type: 'series', thumbnail: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=600&fit=crop', rating: 4.4, isPremium: true, episodes: '20 Episodes' },
+        { id: '9', title: 'Rising Flames', type: 'series', thumbnail: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&h=600&fit=crop', rating: 4.3, isPremium: true, episodes: '12 Episodes' },
+      ],
+      newReleases: [
+        { id: '10', title: 'Eternal Bond', type: 'movie', thumbnail: 'https://images.unsplash.com/photo-1509347528160-9a9e31342ab8?w=400&h=600&fit=crop', rating: 4.4, isPremium: true, duration: '2h 10m' },
+        { id: '11', title: 'Midnight Echoes', type: 'movie', thumbnail: 'https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=400&h=600&fit=crop', rating: 4.1, isPremium: false, duration: '1h 30m' },
+        { id: '12', title: 'Passionate Hearts', type: 'series', thumbnail: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&h=600&fit=crop', rating: 4.5, isPremium: true, episodes: '24 Episodes' },
+        { id: '13', title: 'Love Stories', type: 'series', thumbnail: 'https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=400&h=600&fit=crop', rating: 4.2, isPremium: true, episodes: '18 Episodes' },
+      ]
+    };
+
+    // Render Content Cards
+    function renderContentCard(item, showProgress = false) {
+      const card = document.createElement('div');
+      card.className = 'content-card';
+      card.onclick = () => alert(`Opening: ${item.title}`);
+      
+      card.innerHTML = `
+        <div class="card-thumbnail">
+          <img src="${item.thumbnail}" alt="${item.title}" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'">
+          ${item.isPremium ? '<span class="card-badge">PREMIUM</span>' : ''}
+          ${showProgress && item.progress ? `
+            <div class="card-progress">
+              <div class="card-progress-bar" style="width: ${item.progress}%"></div>
+            </div>
+          ` : ''}
+          ${item.duration || item.episodes ? `<span class="card-meta">${item.duration || item.episodes}</span>` : ''}
+        </div>
+        <h3 class="card-title">${item.title}</h3>
+        <div class="card-info">
+          <span class="card-rating">
+            <svg viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+            ${item.rating.toFixed(1)}
+          </span>
+        </div>
+      `;
+      
+      return card;
+    }
+
+    // Initialize Content
+    function initContent() {
+      const continueWatchingRow = document.getElementById('continueWatching');
+      demoData.continueWatching.forEach(item => {
+        continueWatchingRow.appendChild(renderContentCard(item, true));
+      });
+
+      const trendingRow = document.getElementById('trending');
+      demoData.trending.forEach(item => {
+        trendingRow.appendChild(renderContentCard(item));
+      });
+
+      const newReleasesRow = document.getElementById('newReleases');
+      demoData.newReleases.forEach(item => {
+        newReleasesRow.appendChild(renderContentCard(item));
+      });
+    }
+
+    // Login Modal
+    const loginModal = document.getElementById('loginModal');
+    const profileBtn = document.getElementById('profileBtn');
+
+    profileBtn.addEventListener('click', () => {
+      loginModal.classList.add('active');
+    });
+
+    function closeLoginModal() {
+      loginModal.classList.remove('active');
+    }
+
+    loginModal.addEventListener('click', (e) => {
+      if (e.target === loginModal) {
+        closeLoginModal();
+      }
+    });
+
+    // Form submission
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Login functionality would connect to the backend API in production.');
+      closeLoginModal();
+    });
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', initContent);
+
+    // Initialize immediately in case DOMContentLoaded already fired
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      initContent();
+    }
+  </script>
+</body>
+</html>
